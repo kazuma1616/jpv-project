@@ -1,0 +1,556 @@
+/* ==========================================================================
+   1. 基礎變數與全局設定 (宇宙流體霓虹色調)
+   ========================================================================== */
+:root {
+    --bg-color: #fcfcf9;
+    --bg-gradient: none;
+    --text-color: #2b2b2b;
+    --primary-color: #a94442;         
+    --accent-color: #31708f;          
+    --card-bg: #ffffff;
+    --card-border: 1px solid #e3e3d3;
+    --border-color: #e3e3d3;
+    --meta-color: #666666;
+    --nav-bg: rgba(252, 252, 249, 0.9);
+    --progress-bg: #dddddd;
+    --strong-color: #a94442;
+    --font-serif: "PingFang TC", "Noto Serif TC", "Microsoft JhengHei", serif;
+    --font-sans: "PingFang TC", "Helvetica Neue", Helvetica, Arial, "Microsoft JhengHei", sans-serif;
+}
+
+[data-theme="dark"] {
+    --bg-color: #0b0f19;              
+    --bg-gradient: radial-gradient(circle at 80% 20%, #291e63 0%, #111a3a 40%, #0b0f19 80%);
+    --text-color: #f8fafc;            
+    --primary-color: #e879f9;         
+    --accent-color: #22d3ee;          
+    --card-bg: rgba(17, 24, 39, 0.6);  
+    --card-border: 1px solid rgba(34, 211, 238, 0.15); 
+    --border-color: rgba(255, 255, 255, 0.12);
+    --meta-color: #94a3b8;            
+    --nav-bg: rgba(11, 15, 25, 0.85);
+    --progress-bg: #1e293b;
+    --strong-color: #38bdf8;          
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    background-image: var(--bg-gradient);
+    background-size: 100% 100%;
+    background-attachment: fixed;
+    color: var(--text-color);
+    font-family: var(--font-sans);
+    line-height: 1.9;
+    letter-spacing: 0.06em;
+    transition: background-color 0.3s, background-image 0.3s, color 0.3s;
+    overflow-x: hidden; /* 防止任何全局潛在的橫向溢出 */
+}
+
+[data-theme="dark"] {
+    background-size: 200% 200%;
+    animation: nebulaPulse 20s ease-in-out infinite alternate;
+}
+
+@keyframes nebulaPulse {
+    0% { background-position: 70% 20%; }
+    100% { background-position: 95% 40%; }
+}
+
+/* ==========================================================================
+   2. 頂部導覽列與閱讀進度條
+   ========================================================================== */
+.progress-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px; 
+    background: var(--progress-bg);
+    z-index: 1001;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color), var(--primary-color));
+    background-size: 200% auto;
+    width: 0%;
+    animation: shine 4s linear infinite; 
+}
+
+@keyframes shine {
+    to { background-position: 200% center; }
+}
+
+.navbar {
+    position: fixed;
+    top: 5px;
+    left: 0;
+    width: 100%;
+    background-color: var(--nav-bg);
+    border-bottom: 1px solid var(--border-color);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1400px; 
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    font-family: var(--font-serif); 
+    font-weight: 800;
+    font-size: 1.25rem; 
+    letter-spacing: 0.12em;
+    color: var(--text-color); 
+    text-shadow: none; 
+    background: none;
+    background-clip: border-box;         
+    -webkit-background-clip: border-box; 
+    -webkit-text-fill-color: currentcolor; 
+}
+
+[data-theme="dark"] .nav-logo {
+    color: #ffffff; 
+}
+
+.theme-btn {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.theme-btn:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+.sun-icon {
+    width: 20px;
+    height: 20px;
+    fill: var(--text-color);
+}
+
+/* ==========================================================================
+   3. 文章版面布局 (電腦版高級置左、寬幅大畫面同步寬度)
+   ========================================================================== */
+.article-container {
+    max-width: 1300px; 
+    margin: 120px auto 60px auto; 
+    padding: 0 24px;
+}
+
+@media (min-width: 1024px) {
+    .article-container {
+        margin: 150px auto 100px 7%; 
+        max-width: calc(93% - 48px); /* 防止置左時右側大圖衝出螢幕 */
+    }
+}
+
+.article-header {
+    margin-bottom: 50px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 40px;
+    max-width: 1150px; /* 💡 從 950px 拓寬到與圖表一致 */
+}
+
+.main-title {
+    font-family: var(--font-serif);
+    font-size: 2.8rem;
+    font-weight: 900;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+[data-theme="dark"] .main-title {
+    background: linear-gradient(135deg, #ffffff 10%, #e2e8f0 50%, var(--primary-color) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+.main-title .highlight {
+    font-size: 1.75rem;
+    color: var(--meta-color);
+    font-weight: 400;
+    display: block;
+    margin-top: 15px;
+    -webkit-text-fill-color: initial; 
+}
+
+.meta-info {
+    font-size: 0.9rem;
+    color: var(--meta-color);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.article-content p {
+    font-size: 1.15rem;
+    margin-bottom: 2rem;
+    text-align: justify;
+    max-width: 1150px; /* 💡 從 840px 拓寬到與單張圖表齊寬 */
+}
+
+.article-content strong {
+    color: var(--strong-color);
+    font-weight: 700;
+    font-size: 1.2rem;
+    padding: 0 2px;
+    text-shadow: 0 0 8px rgba(56, 189, 248, 0.2);
+}
+
+.article-content .lead-text {
+    font-size: 1.35rem;
+    line-height: 1.8;
+    font-weight: 500;
+    border-left: 5px solid var(--primary-color);
+    background: linear-gradient(90deg, rgba(232, 121, 249, 0.04), transparent);
+    padding: 10px 0 10px 24px;
+    margin-bottom: 3.5rem;
+    max-width: 1150px; /* 💡 前言也同步拓寬 */
+}
+
+.article-content h2 {
+    font-family: var(--font-serif);
+    font-size: 1.9rem;
+    font-weight: 800;
+    margin: 4.5rem 0 2rem 0;
+    line-height: 1.3;
+    position: relative;
+    padding-bottom: 12px;
+    max-width: 1150px; /* 💡 小標題也同步拓寬，避免長標題折行 */
+}
+
+[data-theme="dark"] .article-content h2 {
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    width: display;                     
+    box-decoration-break: clone;         
+    -webkit-box-decoration-break: clone;
+    color: var(--primary-color); 
+}
+
+.article-content h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 120px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-color), transparent);
+    border-radius: 2px;
+}
+
+/* ==========================================================================
+   4. 圖表展示系統 (寬幅加寬、炫光懸浮效果)
+   ========================================================================== */
+.figure-wrapper {
+    margin: 3.5rem 0;
+    text-align: left; 
+    max-width: 1150px; 
+}
+
+/* 修正多圖並排時的間距衝突 */
+.grid-figure {
+    margin: 0 !important; 
+}
+
+.figure-wrapper img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: var(--card-border);
+    background-color: rgba(15, 23, 42, 0.4);
+    cursor: zoom-in;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="dark"] .figure-wrapper img:hover {
+    box-shadow: 0 15px 35px rgba(34, 211, 238, 0.25), 0 0 15px rgba(232, 121, 249, 0.15); 
+    transform: translateY(-4px) scale(1.005);
+}
+
+.caption {
+    font-size: 0.9rem;
+    color: var(--meta-color);
+    margin-top: 14px;
+    padding-left: 8px;
+    border-left: 3px solid var(--accent-color);
+}
+
+.image-grid {
+    display: grid;
+    grid-template-columns: 100%;
+    gap: 30px;
+    margin: 3.5rem 0;
+    max-width: 1250px;
+}
+
+@media (min-width: 640px) {
+    .image-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* ==========================================================================
+   5. 專家觀點與結論卡片 (數位機艙雙層光暈)
+   ========================================================================== */
+.expert-section {
+    margin: 5.5rem 0;
+    background-color: var(--card-bg);
+    border: var(--card-border);
+    padding: 45px;
+    border-radius: 16px;
+    max-width: 1150px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.expert-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    border-top: 3px solid var(--accent-color);
+    border-right: 3px solid var(--accent-color);
+    opacity: 0.4;
+}
+
+.expert-card {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+@media (min-width: 768px) {
+    .expert-card {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+}
+
+.expert-img-wrapper {
+    flex-shrink: 0;
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .expert-img-wrapper {
+        width: 230px;
+    }
+}
+
+.expert-img-wrapper img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: var(--card-border);
+}
+
+.expert-quote blockquote {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-bottom: 22px;
+    line-height: 1.4;
+    text-shadow: 0 0 15px rgba(232, 121, 249, 0.2);
+}
+
+.conclusion-section {
+    margin-top: 6rem;
+    max-width: 1250px;
+}
+
+.conclusion-grid {
+    display: grid;
+    grid-template-columns: 100%;
+    gap: 25px;
+    margin-top: 2.5rem;
+}
+
+@media (min-width: 768px) {
+    .conclusion-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.conclusion-card {
+    background-color: var(--card-bg);
+    border: var(--card-border);
+    padding: 35px;
+    border-radius: 12px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.conclusion-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--primary-color);
+    box-shadow: 0 12px 30px rgba(232, 121, 249, 0.25);
+}
+
+.conclusion-card h3 {
+    font-size: 1.25rem;
+    color: var(--accent-color);
+    margin-bottom: 18px;
+    line-height: 1.4;
+    font-weight: 700;
+}
+
+.conclusion-card p {
+    font-size: 0.98rem !important;
+    line-height: 1.7;
+}
+
+/* ==========================================================================
+   6. 元件：返回頂部與 Lightbox 燈箱系統
+   ========================================================================== */
+.back-to-top {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    color: #ffffff;
+    border: none;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(34, 211, 238, 0.3);
+    z-index: 999;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 0 25px var(--accent-color);
+}
+
+.lightbox-modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(7, 10, 19, 0.97); 
+    backdrop-filter: blur(16px);
+}
+
+.lightbox-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 92%;
+    max-height: 82vh;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 0 60px rgba(0,0,0,0.6);
+}
+
+.lightbox-caption {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    max-width: 700px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 1rem;
+}
+
+.close-lightbox {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    color: #ffffff;
+    font-size: 45px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+    z-index: 2001; /* 確保不被圖片蓋住 */
+}
+
+.close-lightbox:hover {
+    transform: scale(1.1);
+}
+
+.article-footer {
+    text-align: left;
+    padding: 60px 24px;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.9rem;
+    color: var(--meta-color);
+    background-color: var(--nav-bg);
+}
+
+@media (min-width: 1024px) {
+    .article-footer {
+        padding-left: 7%;
+    }
+}
+
+/* ==========================================================================
+   7. 行動端細緻排版壓縮
+   ========================================================================== */
+@media (max-width: 640px) {
+    .main-title {
+        font-size: 2rem;
+    }
+    .main-title .highlight {
+        font-size: 1.3rem;
+    }
+    .article-content p {
+        font-size: 1.08rem;
+    }
+    .expert-section {
+        padding: 30px 20px;
+    }
+    .image-grid {
+        gap: 40px; /* 拉開手機版上下圖表的垂直間距 */
+    }
+}
